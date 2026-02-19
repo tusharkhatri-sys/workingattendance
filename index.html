@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhadu & Camper Attendance System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background Animation -->
+    <div class="background-orb orb1"></div>
+    <div class="background-orb orb2"></div>
+
+    <div class="app-container glass-panel">
+        <header>
+            <h1>Attendance System</h1>
+            <p id="current-date">Loading...</p>
+            <div class="header-status" id="connection-status">Connecting...</div>
+        </header>
+
+        <main>
+            <!-- Status Card -->
+            <div id="status-card" class="card glass-card">
+                <h2 id="day-status">Checking Schedule...</h2>
+                <div id="duty-list" class="duty-list hidden">
+                    <div class="duty-item">
+                        <div class="icon-circle">🧹</div>
+                        <div class="details">
+                            <span class="label">Sweeping (Jhadu)</span>
+                            <strong id="jhadu-person">--</strong>
+                        </div>
+                        <button class="btn-scan" onclick="startScan('jhadu')">Scan Face</button>
+                    </div>
+                    <div class="duty-item">
+                        <div class="icon-circle">💧</div>
+                        <div class="details">
+                            <span class="label">Water (Camper)</span>
+                            <strong id="camper-person">--</strong>
+                        </div>
+                        <button class="btn-scan" onclick="startScan('camper')">Scan Face</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backlog / History Section -->
+            <div class="card glass-card history-card">
+                <h3>📅 Upcoming Schedule</h3>
+                <ul id="backlog-list">
+                    <!-- List items injected by JS -->
+                </ul>
+            </div>
+
+            <div class="controls">
+                <button class="btn-admin-login" onclick="openAdminLogin()">🔐 Admin Panel</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal hidden">
+        <div class="modal-content glass-modal">
+            <h3>🔐 Admin Access</h3>
+            <p>Enter Super Password</p>
+            <input type="password" id="admin-password" placeholder="PIN" maxlength="6">
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeAdminLogin()">Cancel</button>
+                <button class="btn-confirm" onclick="verifyAdminPassword()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="admin-dashboard-modal" class="modal hidden">
+        <div class="modal-content glass-modal large-modal">
+            <div class="modal-header">
+                <h3>🛠️ Team Management</h3>
+                <button class="close-icon" onclick="closeAdminDashboard()">×</button>
+            </div>
+
+            <div class="add-member-section">
+                <input type="text" id="new-member-name" placeholder="Enter New Name">
+                <button class="btn-primary" onclick="addMember()">+ Add</button>
+            </div>
+
+            <div class="list-container">
+                <ul id="admin-member-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div id="scanner-modal" class="modal hidden">
+        <div class="modal-content glass-modal scanner-content">
+            <h3 id="scanner-title">Face Scanning...</h3>
+            <div class="camera-wrapper">
+                <video id="camera-feed" autoplay playsinline></video>
+                <div class="scan-overlay">
+                    <div class="scan-bar"></div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeScanner()">Cancel</button>
+                <button class="btn-capture" onclick="captureFace()">Capture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+</body>
+
+</html>
