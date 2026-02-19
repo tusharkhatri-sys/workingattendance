@@ -83,10 +83,10 @@
                 <button class="close-icon" onclick="closeAdminDashboard()">×</button>
             </div>
 
-            <div class="add-member-section">
-                <input type="text" id="new-member-name" placeholder="Enter New Name">
-                <button class="btn-primary" onclick="addMember()">+ Add</button>
-            </div>
+            <!-- <div class="add-member-section" style="margin-bottom: 1rem; display: flex; gap: 0.5rem;">
+                <input type="text" id="new-member-name" placeholder="Enter Name" style="flex: 1; padding: 5px;">
+                <button onclick="addMember()" style="background: var(--primary-green); color: white; border: none; padding: 5px 10px; cursor: pointer;">+ Add</button>
+            </div> -->
 
             <div class="list-container">
                 <ul id="admin-member-list">
@@ -102,13 +102,11 @@
             <h3 id="scanner-title">Face Scanning...</h3>
             <div class="camera-wrapper">
                 <video id="camera-feed" autoplay playsinline></video>
-                <div class="scan-overlay">
-                    <div class="scan-bar"></div>
-                </div>
+                <div class="scan-overlay"></div>
             </div>
+            <div id="scanner-status" class="scanner-status-text">Initializing Camera...</div>
             <div class="modal-actions">
                 <button class="btn-cancel" onclick="closeScanner()">Cancel</button>
-                <button class="btn-capture" onclick="captureFace()">Capture</button>
             </div>
         </div>
     </div>

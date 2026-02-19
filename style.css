@@ -392,3 +392,118 @@ video {
 #backlog-list strong {
     color: var(--text-main);
 }
+
+/* Scanner Status Text */
+.scanner-status-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--neon-blue);
+    margin-top: 1rem;
+    min-height: 1.5rem;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    animation: fade-in 0.5s ease;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Admin Slot System */
+.pair-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.pair-container {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem;
+    position: relative;
+    margin-top: 1rem;
+}
+
+.pair-label {
+    position: absolute;
+    top: -12px;
+    left: 10px;
+    background: #1e293b;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    color: var(--neon-purple);
+    border-radius: 4px;
+    border: 1px solid var(--glass-border);
+    font-weight: bold;
+}
+
+.slots-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.slot-card {
+    flex: 1;
+    min-height: 80px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.slot-empty {
+    border: 2px dashed var(--glass-border);
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.slot-empty:hover {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    background: rgba(74, 222, 128, 0.05);
+}
+
+.slot-filled {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-add-slot {
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.slot-name {
+    font-weight: bold;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.btn-remove-slot {
+    font-size: 0.7rem;
+    color: var(--danger);
+    background: none;
+    border: 1px solid var(--danger);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: auto;
+}
+
+.btn-remove-slot:hover {
+    background: var(--danger);
+    color: white;
+}
